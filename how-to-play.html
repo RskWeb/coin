@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Play - LuckyCoin Casino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --gold: #ffd700;
+            --bg-primary: #0a0e1a;
+            --surface: #252d40;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1d9;
+            --glass-bg: rgba(37, 45, 64, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .nav-link:hover { color: var(--primary); }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, var(--primary), #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        h3 {
+            color: var(--success);
+            margin-bottom: 0.5rem;
+        }
+        
+        p, li {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.75rem;
+        }
+        
+        .game-section {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+        }
+        
+        .game-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .tip-box {
+            background: var(--surface);
+            border-left: 4px solid var(--warning);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        ul {
+            margin-left: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>🎰</span>
+            <span>LuckyCoin Casino</span>
+        </div>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <a href="dashboard.html" class="nav-link">Dashboard</a>
+            <a href="index.html" class="nav-link">Home</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="glass-card">
+            <h1>📖 How to Play LuckyCoin Casino</h1>
+            <p style="font-size: 1.1rem;">
+                Welcome to LuckyCoin Casino! This guide will teach you everything you need to know to start playing and winning virtual coins.
+            </p>
+        </div>
+        
+        <div class="glass-card">
+            <h2>🚀 Getting Started</h2>
+            
+            <h3>Step 1: Create Your Profile</h3>
+            <ul>
+                <li>Enter a username (minimum 3 characters)</li>
+                <li>Confirm you're at least 13 years old</li>
+                <li>Accept the Terms of Service</li>
+                <li>Click "Start Playing" to get your 1000 FREE starting coins!</li>
+            </ul>
+            
+            <h3>Step 2: Choose a Game</h3>
+            <p>
+                From the dashboard, you'll see all available games. Click on any game to start playing!
+            </p>
+            
+            <div class="tip-box">
+                <p style="color: var(--warning); font-weight: 700;">💡 Pro Tip:</p>
+                <p>Start with smaller bets to learn each game before risking more coins!</p>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2>🎮 Game Guides</h2>
+            
+            <div class="grid-2">
+                <div class="game-section">
+                    <div class="game-icon">🪙</div>
+                    <h3>Coin Flip</h3>
+                    <p><strong>Difficulty:</strong> Easy | <strong>Win Rate:</strong> 50%</p>
+                    
+                    <p><strong>How to Play:</strong></p>
+                    <ul>
+                        <li>Choose your bet amount</li>
+                        <li>Select Heads (👑) or Tails (🔻)</li>
+                        <li>Watch the coin flip!</li>
+                    </ul>
+                    
+                    <p><strong>Payouts:</strong></p>
+                    <ul>
+                        <li>Win: 2x your bet (100% profit)</li>
+                        <li>Lose: Lose your bet</li>
+                    </ul>
+                    
+                    <p><strong>Cooldown:</strong> 10 seconds</p>
+                </div>
+                
+                <div class="game-section">
+                    <div class="game-icon">🎰</div>
+                    <h3>Slot Machine</h3>
+                    <p><strong>Difficulty:</strong> Easy | <strong>Win Rate:</strong> Varies</p>
+                    
+                    <p><strong>How to Play:</strong></p>
+                    <ul>
+                        <li>Set your bet amount</li>
+                        <li>Click "SPIN"</li>
+                        <li>Match 3 symbols to win!</li>
+                    </ul>
+                    
+                    <p><strong>Payouts:</strong></p>
+                    <ul>
+                        <li>💎 💎 💎: 100x bet (JACKPOT!)</li>
+                        <li>🍒 🍒 🍒: 50x bet</li>
+                        <li>🍋 🍋 🍋: 30x bet</li>
+                        <li>🍊 🍊 🍊: 20x bet</li>
+                        <li>🍇 🍇 🍇: 15x bet</li>
+                        <li>🍉 🍉 🍉: 10x bet</li>
+                    </ul>
+                    
+                    <p><strong>Cooldown:</strong> 10 seconds</p>
+                </div>
+                
+                <div class="game-section">
+                    <div class="game-icon">🎲</div>
+                    <h3>Dice Roll</h3>
+                    <p><strong>Difficulty:</strong> Easy | <strong>Win Rate:</strong> 49%</p>
+                    
+                    <p><strong>How to Play:</strong></p>
+                    <ul>
+                        <li>Enter your bet amount</li>
+                        <li>Click "ROLL DICE"</li>
+                        <li>A number from 1-100 is rolled</li>
+                    </ul>
+                    
+                    <p><strong>Payouts:</strong></p>
+                    <ul>
+                        <li>Roll 51-100: Win 1.8x your bet</li>
+                        <li>Roll 1-50: Lose your bet</li>
+                    </ul>
+                    
+                    <p><strong>Cooldown:</strong> 10 seconds</p>
+                </div>
+                
+                <div class="game-section">
+                    <div class="game-icon">💤</div>
+                    <h3>AFK Zone</h3>
+                    <p><strong>Difficulty:</strong> None | <strong>Type:</strong> Passive Income</p>
+                    
+                    <p><strong>How to Play:</strong></p>
+                    <ul>
+                        <li>Click "Start AFK"</li>
+                        <li>Earn 2 coins every 10 seconds</li>
+                        <li>You can minimize the tab</li>
+                        <li>Click "Stop & Claim" to collect</li>
+                    </ul>
+                    
+                    <p><strong>Features:</strong></p>
+                    <ul>
+                        <li>Passive coin earning</li>
+                        <li>Random popup ads (with bonus coins!)</li>
+                        <li>No betting required</li>
+                    </ul>
+                    
+                    <p><strong>Cooldown:</strong> None</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2>💰 Managing Your Coins</h2>
+            
+            <h3>Earning Coins</h3>
+            <ul>
+                <li>Start with 1000 FREE coins</li>
+                <li>Win games to earn more</li>
+                <li>Use AFK Zone for passive income</li>
+                <li>Claim bonus coins from popup ads</li>
+            </ul>
+            
+            <h3>Your Balance</h3>
+            <p>
+                Your coin balance is always visible in the top right corner. It updates automatically after every game.
+            </p>
+            
+            <h3>Statistics</h3>
+            <p>
+                Track your progress on the dashboard:
+            </p>
+            <ul>
+                <li><strong>Games Played:</strong> Total number of games</li>
+                <li><strong>Games Won:</strong> How many times you've won</li>
+                <li><strong>Total Winnings:</strong> Net coins earned from games</li>
+            </ul>
+            
+            <div class="tip-box">
+                <p style="color: var(--warning); font-weight: 700;">⚠️ Important:</p>
+                <p>Your data is saved in your browser's localStorage. Clearing your browser data will reset your account!</p>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2>🎯 Tips & Strategies</h2>
+            
+            <div class="game-section">
+                <h3>💡 Beginner Tips</h3>
+                <ul>
+                    <li>Start with small bets (10-20 coins) to learn the games</li>
+                    <li>Try all games to find your favorite</li>
+                    <li>Use AFK Zone to build up your balance safely</li>
+                    <li>Don't bet all your coins at once!</li>
+                </ul>
+            </div>
+            
+            <div class="game-section">
+                <h3>📊 Smart Betting</h3>
+                <ul>
+                    <li>Set a budget before playing each session</li>
+                    <li>Take breaks between games (cooldown helps!)</li>
+                    <li>If you're on a losing streak, switch games or take a break</li>
+                    <li>Remember: all games use random outcomes!</li>
+                </ul>
+            </div>
+            
+            <div class="game-section">
+                <h3>🏆 Maximizing Winnings</h3>
+                <ul>
+                    <li><strong>Coin Flip:</strong> Simple 50/50 - good for consistent play</li>
+                    <li><strong>Slots:</strong> Higher risk, higher reward - try for jackpots!</li>
+                    <li><strong>Dice:</strong> Good middle ground with 1.8x payout</li>
+                    <li><strong>AFK Zone:</strong> Use this to recover from losses</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="glass-card">
+            <h2>❓ Frequently Asked Questions</h2>
+            
+            <h3>Q: Is this real gambling?</h3>
+            <p>
+                <strong>A:</strong> No! LuckyCoin Casino uses virtual coins only. You cannot win or lose real money. This is purely for entertainment.
+            </p>
+            
+            <h3>Q: What happens if I run out of coins?</h3>
+            <p>
+                <strong>A:</strong> You can use the AFK Zone to earn coins passively, or click "Reset" in the dashboard to start over with 1000 coins.
+            </p>
+            
+            <h3>Q: Can I play on mobile?</h3>
+            <p>
+                <strong>A:</strong> Yes! LuckyCoin Casino works on all devices - desktop, tablet, and mobile.
+            </p>
+            
+            <h3>Q: Are the games rigged?</h3>
+            <p>
+                <strong>A:</strong> No! All games use JavaScript's Math.random() for fair, random outcomes. Check the source code if you want to verify!
+            </p>
+            
+            <h3>Q: How do cooldowns work?</h3>
+            <p>
+                <strong>A:</strong> After playing a game, you must wait 10 seconds before playing again. This encourages responsible play and prevents spam.
+            </p>
+            
+            <h3>Q: What are the popup ads?</h3>
+            <p>
+                <strong>A:</strong> In AFK Zone, random popup ads may appear. You can close them or claim bonus coins. They're part of the game experience!
+            </p>
+        </div>
+        
+        <div class="glass-card" style="text-align: center;">
+            <h2>🎉 Ready to Play?</h2>
+            <p style="font-size: 1.1rem; margin: 1.5rem 0;">
+                You now know everything you need to start winning at LuckyCoin Casino!
+            </p>
+            <a href="dashboard.html" style="display: inline-block; padding: 1.2rem 2.5rem; background: linear-gradient(135deg, var(--primary), #00b8cc); color: var(--bg-primary); text-decoration: none; border-radius: 10px; font-weight: 700; font-size: 1.2rem; transition: all 0.3s;">
+                🚀 Go to Dashboard
+            </a>
+        </div>
+        
+        <div style="text-align: center; margin: 2rem 0; color: var(--text-secondary);">
+            <p>© 2026 LuckyCoin Casino. All Rights Reserved.</p>
+            <p>Virtual Currency Only • Ages 13+ • Free to Play</p>
+        </div>
+    </div>
+</body>
+</html>

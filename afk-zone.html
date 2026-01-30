@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFK Zone - LuckyCoin Casino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --gold: #ffd700;
+            --bg-primary: #0a0e1a;
+            --surface: #252d40;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1d9;
+            --glass-bg: rgba(37, 45, 64, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%);
+        }
+        
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .coin-display {
+            background: var(--surface);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .afk-display {
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .stats-display {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .big-number {
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .time-display {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 1.2rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #00b8cc);
+            color: var(--bg-primary);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ff3366, #cc0044);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .info-box {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .nav-link:hover { color: var(--primary); }
+        
+        .ad-banner {
+            background: linear-gradient(135deg, var(--surface), #1a2030);
+            border: 2px solid var(--warning);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>🎰</span>
+            <span>LuckyCoin Casino</span>
+        </div>
+        
+        <div style="display: flex; gap: 1.5rem; align-items: center;">
+            <a href="dashboard.html" class="nav-link">← Back to Games</a>
+            <div class="coin-display">
+                <span>💰</span>
+                <span id="coinBalance">1000</span>
+            </div>
+            <span id="username">Player</span>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- Popup Ad Banner -->
+        <div class="ad-banner" id="adBanner" style="display: none;">
+            <h3 style="color: var(--warning); margin-bottom: 0.5rem;">⚡ SPECIAL OFFER ⚡</h3>
+            <p>Get 50 FREE COINS by clicking here!</p>
+            <button class="btn btn-primary" onclick="claimAdReward()" style="margin-top: 1rem; max-width: 200px;">
+                Claim Now!
+            </button>
+            <button onclick="closeAd()" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; margin-top: 0.5rem; display: block; margin-left: auto; margin-right: auto;">
+                Close
+            </button>
+        </div>
+        
+        <div class="glass-card">
+            <h1 style="text-align: center; margin-bottom: 1rem;">💤 AFK Zone</h1>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                Earn passive coins while you're away! Get 2 coins every 10 seconds.
+            </p>
+            
+            <div class="afk-display" id="afkStatus">
+                <div style="text-align: center;">
+                    <div style="font-size: 6rem; margin-bottom: 1rem;" class="pulse-animation">⏰</div>
+                    <div style="font-size: 1.3rem; color: var(--text-secondary);">
+                        Click Start to begin earning
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-display">
+                <div class="big-number" id="earnedCoins">0</div>
+                <div style="color: var(--text-secondary); margin-bottom: 2rem;">Coins Earned This Session</div>
+                
+                <div class="time-display" id="timeElapsed">00:00</div>
+                <div style="color: var(--text-secondary);">Time Elapsed</div>
+            </div>
+            
+            <div style="display: flex; gap: 1rem;">
+                <button class="btn btn-primary" onclick="startAFK()" id="startBtn">
+                    ▶️ Start AFK
+                </button>
+                <button class="btn btn-danger" onclick="stopAFK()" id="stopBtn" disabled>
+                    ⏹️ Stop & Claim
+                </button>
+            </div>
+        </div>
+        
+        <div class="glass-card" style="margin-top: 2rem;">
+            <h3 style="margin-bottom: 1rem;">ℹ️ How It Works</h3>
+            <div class="info-box">
+                <ul style="color: var(--text-secondary); line-height: 2;">
+                    <li>✓ Click "Start AFK" to begin earning</li>
+                    <li>✓ Earn 2 coins every 10 seconds</li>
+                    <li>✓ You can minimize this tab or browse other sites</li>
+                    <li>✓ Click "Stop & Claim" to add coins to your balance</li>
+                    <li>✓ Random popup ads may appear (close or claim bonus!)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const userData = JSON.parse(localStorage.getItem('casinoUser'));
+        if (!userData) window.location.href = 'index.html';
+        
+        document.getElementById('username').textContent = userData.username;
+        document.getElementById('coinBalance').textContent = userData.coins;
+        
+        let isAFK = false;
+        let earnedCoins = 0;
+        let startTime = 0;
+        let afkInterval = null;
+        let timeInterval = null;
+        let adInterval = null;
+        
+        function startAFK() {
+            if (isAFK) return;
+            
+            isAFK = true;
+            earnedCoins = 0;
+            startTime = Date.now();
+            
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+            
+            document.getElementById('afkStatus').innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 6rem; margin-bottom: 1rem;" class="pulse-animation">💤</div>
+                    <div style="font-size: 1.5rem; color: var(--success);">
+                        AFK Mode Active - Earning Coins!
+                    </div>
+                </div>
+            `;
+            
+            // Earn 2 coins every 10 seconds
+            afkInterval = setInterval(() => {
+                earnedCoins += 2;
+                document.getElementById('earnedCoins').textContent = earnedCoins;
+            }, 10000);
+            
+            // Update time display
+            timeInterval = setInterval(updateTime, 1000);
+            
+            // Show random ads
+            adInterval = setInterval(() => {
+                if (Math.random() < 0.3) { // 30% chance every 30 seconds
+                    showAd();
+                }
+            }, 30000);
+        }
+        
+        function stopAFK() {
+            if (!isAFK) return;
+            
+            isAFK = false;
+            clearInterval(afkInterval);
+            clearInterval(timeInterval);
+            clearInterval(adInterval);
+            
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            
+            // Add earned coins to user balance
+            userData.coins += earnedCoins;
+            localStorage.setItem('casinoUser', JSON.stringify(userData));
+            document.getElementById('coinBalance').textContent = userData.coins;
+            
+            document.getElementById('afkStatus').innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 6rem; margin-bottom: 1rem;">🎉</div>
+                    <div style="font-size: 1.5rem; color: var(--gold);">
+                        Claimed ${earnedCoins} coins!
+                    </div>
+                </div>
+            `;
+            
+            setTimeout(() => {
+                document.getElementById('afkStatus').innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 6rem; margin-bottom: 1rem;" class="pulse-animation">⏰</div>
+                        <div style="font-size: 1.3rem; color: var(--text-secondary);">
+                            Click Start to begin earning again
+                        </div>
+                    </div>
+                `;
+                document.getElementById('earnedCoins').textContent = '0';
+                document.getElementById('timeElapsed').textContent = '00:00';
+            }, 3000);
+        }
+        
+        function updateTime() {
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+            document.getElementById('timeElapsed').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        function showAd() {
+            document.getElementById('adBanner').style.display = 'block';
+        }
+        
+        function closeAd() {
+            document.getElementById('adBanner').style.display = 'none';
+        }
+        
+        function claimAdReward() {
+            userData.coins += 50;
+            localStorage.setItem('casinoUser', JSON.stringify(userData));
+            document.getElementById('coinBalance').textContent = userData.coins;
+            
+            const banner = document.getElementById('adBanner');
+            banner.innerHTML = '<h3 style="color: var(--success);">✅ Claimed 50 Coins!</h3>';
+            
+            setTimeout(() => {
+                closeAd();
+                banner.innerHTML = `
+                    <h3 style="color: var(--warning); margin-bottom: 0.5rem;">⚡ SPECIAL OFFER ⚡</h3>
+                    <p>Get 50 FREE COINS by clicking here!</p>
+                    <button class="btn btn-primary" onclick="claimAdReward()" style="margin-top: 1rem; max-width: 200px;">
+                        Claim Now!
+                    </button>
+                    <button onclick="closeAd()" style="background: none; border: none; color: var(--text-secondary); cursor: pointer; margin-top: 0.5rem; display: block; margin-left: auto; margin-right: auto;">
+                        Close
+                    </button>
+                `;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

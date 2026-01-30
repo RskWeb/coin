@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - LuckyCoin Casino</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f0ff;
+            --primary-dark: #00b8cc;
+            --secondary: #ff006e;
+            --success: #00ff88;
+            --warning: #ffaa00;
+            --danger: #ff3366;
+            --gold: #ffd700;
+            --bg-primary: #0a0e1a;
+            --surface: #252d40;
+            --text-primary: #ffffff;
+            --text-secondary: #b8c1d9;
+            --glass-bg: rgba(37, 45, 64, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Archivo', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.1) 0%, transparent 50%);
+        }
+        
+        .navbar {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover { color: var(--primary); }
+        
+        .coin-display {
+            background: var(--surface);
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .game-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: block;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.3);
+        }
+        
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.8rem;
+            background: var(--surface);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+        
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .badge-success { border: 1px solid var(--success); color: var(--success); }
+        .badge-success .badge-dot { background: var(--success); }
+        .badge-warning { border: 1px solid var(--warning); color: var(--warning); }
+        .badge-warning .badge-dot { background: var(--warning); }
+        .badge-danger { border: 1px solid var(--danger); color: var(--danger); }
+        .badge-danger .badge-dot { background: var(--danger); }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--surface);
+            border-radius: 10px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-ghost {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-ghost:hover {
+            background: var(--primary);
+            color: var(--bg-primary);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span>🎰</span>
+            <span>LuckyCoin Casino</span>
+        </div>
+        
+        <div class="nav-menu">
+            <a href="dashboard.html" class="nav-link">Games</a>
+            <a href="afk-zone.html" class="nav-link">AFK Zone</a>
+            <a href="how-to-play.html" class="nav-link">How to Play</a>
+            <div class="coin-display">
+                <span>💰</span>
+                <span id="coinBalance">1000</span>
+            </div>
+            <span id="username">Player</span>
+            <button class="btn btn-ghost" onclick="resetGame()">Reset</button>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="glass-card">
+            <h1 style="text-align: center; margin-bottom: 1rem;">🎮 Choose Your Game</h1>
+            <p style="text-align: center; color: var(--text-secondary);">
+                Test your luck and win big! All games use virtual coins only (no real money).
+            </p>
+        </div>
+        
+        <div class="games-grid">
+            <a href="coinflip.html" class="game-card">
+                <div class="game-icon">🪙</div>
+                <h2>Coin Flip</h2>
+                <p style="color: var(--text-secondary); margin: 1rem 0;">
+                    Classic heads or tails! Double your bet or lose it all.
+                </p>
+                <span class="badge badge-success">
+                    <span class="badge-dot"></span>
+                    Most Popular
+                </span>
+            </a>
+            
+            <a href="slots.html" class="game-card">
+                <div class="game-icon">🎰</div>
+                <h2>Slot Machine</h2>
+                <p style="color: var(--text-secondary); margin: 1rem 0;">
+                    Spin to win! Match three symbols for massive payouts.
+                </p>
+                <span class="badge badge-warning">
+                    <span class="badge-dot"></span>
+                    High Payout
+                </span>
+            </a>
+            
+            <a href="dice.html" class="game-card">
+                <div class="game-icon">🎲</div>
+                <h2>Dice Roll</h2>
+                <p style="color: var(--text-secondary); margin: 1rem 0;">
+                    Roll higher than 50 to win. Simple and exciting!
+                </p>
+                <span class="badge badge-success">
+                    <span class="badge-dot"></span>
+                    Quick Game
+                </span>
+            </a>
+            
+            <a href="afk-zone.html" class="game-card">
+                <div class="game-icon">💤</div>
+                <h2>AFK Zone</h2>
+                <p style="color: var(--text-secondary); margin: 1rem 0;">
+                    Earn passive income! Get coins while you're away.
+                </p>
+                <span class="badge badge-warning">
+                    <span class="badge-dot"></span>
+                    Passive Income
+                </span>
+            </a>
+        </div>
+        
+        <div class="glass-card" style="margin-top: 2rem;">
+            <h2 style="margin-bottom: 1rem;">📊 Your Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="gamesPlayed">0</div>
+                    <div style="color: var(--text-secondary);">Games Played</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: var(--success);" id="gamesWon">0</div>
+                    <div style="color: var(--text-secondary);">Games Won</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="color: var(--gold);" id="totalWinnings">0</div>
+                    <div style="color: var(--text-secondary);">Total Winnings</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user exists
+        const userData = JSON.parse(localStorage.getItem('casinoUser'));
+        if (!userData) {
+            window.location.href = 'index.html';
+        }
+        
+        // Display user info
+        document.getElementById('username').textContent = userData.username;
+        document.getElementById('coinBalance').textContent = userData.coins;
+        document.getElementById('gamesPlayed').textContent = userData.stats.gamesPlayed;
+        document.getElementById('gamesWon').textContent = userData.stats.gamesWon;
+        document.getElementById('totalWinnings').textContent = userData.stats.totalWinnings;
+        
+        function resetGame() {
+            if (confirm('Are you sure you want to reset? You will get 1000 coins again.')) {
+                localStorage.removeItem('casinoUser');
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
